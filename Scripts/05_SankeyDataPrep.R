@@ -99,12 +99,8 @@ df_3level <- bind_rows(links_32, links_21) %>%
   ) %>%
   arrange(desc(level_source)) # level 3 rows first, then 2, then 1
 
-## 2d. 2-level table for the main article:
-## drop the 2 -> 1 links so thicknesses reflect level 3 codes
-df_2level <- df_3level %>%
-  filter(level_target != 1)
 
-## 2e. Export CSV
+## 2d. Export CSV
 
 # With data from all parents
 write.csv(
@@ -115,12 +111,3 @@ write.csv(
   ),
   row.names = FALSE
 )
-
-# write.csv(
-#   df_2level,
-#   here::here(
-#     "Sankey",
-#     "Sankeydata_2level_uniquefreq.csv"
-#   ),
-#   row.names = FALSE
-# )
