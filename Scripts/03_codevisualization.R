@@ -149,8 +149,6 @@ data_combined <- data_combined %>%
   ) %>%
 
   arrange(ID, Day, WritingType) %>%
-  #ID = as.character(ID)) %>%
-  #select(ID, Day, couple_code, WritingType) %>%
   group_by(ID, Day) %>%
   slice_tail() %>% # keeps only code highest in hierarchy...
   ungroup() %>%
@@ -217,7 +215,6 @@ p_writingtypetile <- ggplot2::ggplot(
   coord_equal() +
 
   # adding line to distinguish PB from couple participants
-  #annotate("rect", xmin = 0, xmax = 57, ymin = 42.5, ymax = 66.75, color = "black", fill = NA)
   geom_hline(yintercept = 42.5, linetype = "solid", color = "gray")
 
 # ggsave(
@@ -254,8 +251,7 @@ p_midcodefreqperpn <- ggplot(
     axis.ticks = element_blank(),
     axis.text.x = element_blank()
   ) +
-  scale_y_continuous(limits = c(0, NA), expand = c(0, 0)) #+
-# geom_vline(xintercept = 42.5, linetype = "solid", color = "gray")
+  scale_y_continuous(limits = c(0, NA), expand = c(0, 0))
 
 ggsave(
   here::here("Figures", "SFig_Codefrequency_perpn.tiff"),
